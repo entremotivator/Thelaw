@@ -1,229 +1,375 @@
-# app.py
+# App.py
 import streamlit as st
 import pandas as pd
 from datetime import date, timedelta
 
-st.set_page_config(page_title="30-Day Article I Checklist", layout="wide")
+# -----------------------
+# Page config
+# -----------------------
+st.set_page_config(page_title="30-Day Article I Learning Plan", layout="wide")
 
-# --- 30-day plan data -------------------------------------------------------
+# -----------------------
+# FULL 30-DAY PLAN (detailed)
+# -----------------------
 PLAN = [
-    {"day": 1, "title": "Overview: Article I structure & purpose",
-     "objective": "Understand Article I's place in the Constitution and what it governs.",
-     "activity": "Read Article I (all sections) + skim a plain-language summary.",
-     "reflection": "What is the main purpose of Article I?"},
+    {"day": 1, "title": "Overview: Article I — structure & purpose",
+     "objective": "Understand Article I's place in the Constitution and the broad powers it grants Congress.",
+     "activity": "Read Article I in full (all sections). Then read a short plain-language summary (e.g., a reputable civics guide or library summary).",
+     "reflection": "In one paragraph, summarize the main purpose of Article I and why the Framers prioritized legislative power."},
+
     {"day": 2, "title": "Bicameralism: House & Senate basics",
-     "objective": "Learn why Congress is split into two chambers.",
-     "activity": "Compare roles and composition of House vs Senate.",
-     "reflection": "How do differences affect legislation?"},
-    {"day": 3, "title": "Section 2: The House of Representatives",
-     "objective": "Study House composition, elections, and terms.",
-     "activity": "Read Section 2 and note qualification requirements.",
-     "reflection": "Why short terms for Representatives?"},
-    {"day": 4, "title": "Apportionment & census",
-     "objective": "Understand how seats are apportioned and why the census matters.",
-     "activity": "Read apportionment clauses; look up recent census role.",
-     "reflection": "How does apportionment shape representation?"},
-    {"day": 5, "title": "Section 3: The Senate",
-     "objective": "Learn Senate terms, classes, and role in treaties & confirmations.",
-     "activity": "Read Section 3, compare Senate vs House powers.",
-     "reflection": "Why staggered terms for Senators?"},
-    {"day": 6, "title": "Qualifications & removal",
-     "objective": "Know constitutional qualifications for members and impeachment basics.",
-     "activity": "Read impeachment clauses and removal rules.",
-     "reflection": "What are implications of impeachment language?"},
-    {"day": 7, "title": "How a bill becomes law — Part 1",
-     "objective": "Follow the legislative process from introduction to committee.",
-     "activity": "Trace a sample bill's path (real example or mock).",
-     "reflection": "What role do committees play?"},
-    {"day": 8, "title": "How a bill becomes law — Part 2",
-     "objective": "Learn floor action, conference committees, presidential signature/ veto.",
-     "activity": "Map steps after committee to enactment or veto.",
-     "reflection": "Where are most delays/frictions?"},
-    {"day": 9, "title": "Revenue bills & origination clause",
-     "objective": "Understand the rule that revenue bills must start in the House.",
-     "activity": "Read the Origination Clause and contemporary examples.",
-     "reflection": "Why place revenue origination in the House?"},
-    {"day":10, "title": "Enumerated powers of Congress (Intro)",
-     "objective": "See the list of explicit powers Congress holds.",
-     "activity": "Read clause-by-clause listing of powers (tax, borrow, commerce...).",
-     "reflection": "Which powers seem most influential today?"},
+     "objective": "Learn the reasons for a two-chamber legislature and how the House and Senate complement each other.",
+     "activity": "Study the structural differences (size, term length, constituencies). Read a short explainer on bicameralism.",
+     "reflection": "Why might the Framers choose bicameralism? List 3 practical effects on lawmaking."},
+
+    {"day": 3, "title": "Section 2: The House — composition & elections",
+     "objective": "Study Section 2: apportionment, qualifications, and terms for Representatives.",
+     "activity": "Read Section 2 text and a plain-language breakdown. Note the age, citizenship, and residency requirements.",
+     "reflection": "Why are House terms short (2 years)? How does that affect representation?"},
+
+    {"day": 4, "title": "Apportionment, census & districting",
+     "objective": "Understand how seats are apportioned, role of the census, and basics of redistricting.",
+     "activity": "Read the apportionment clause and find a recent explanation about how the census influences House seats.",
+     "reflection": "Describe one benefit and one problem that arises from apportionment/districting."},
+
+    {"day": 5, "title": "Section 3: The Senate — terms, classes, and roles",
+     "objective": "Understand why Senators have longer terms and are divided into classes; learn Senate-specific powers (treaties, confirmations).",
+     "activity": "Read Section 3 and a summary of Senate powers (advice & consent).",
+     "reflection": "How do Senate terms and staggered elections change legislative incentives?"},
+
+    {"day": 6, "title": "Qualifications & removal; impeachment fundamentals",
+     "objective": "Know member qualifications and the Constitution's impeachment framework.",
+     "activity": "Read impeachment-related clauses and an accessible case study about impeachment history.",
+     "reflection": "How do impeachment rules balance politics and constitutional accountability?"},
+
+    {"day": 7, "title": "How a bill becomes law — introduction & committees",
+     "objective": "Follow a bill's first steps: drafting, introduction, committee referral and markup.",
+     "activity": "Trace a recent bill's path (use Congress.gov or similar); note committee actions.",
+     "reflection": "What do committees control about whether a bill advances?"},
+
+    {"day": 8, "title": "How a bill becomes law — floor, conference, veto",
+     "objective": "Understand floor votes, conference committees, and presidential signature/veto.",
+     "activity": "Map the remaining steps after committee: floor votes, reconciliation, conference, presidential action.",
+     "reflection": "Where do most bills die — and why?"},
+
+    {"day": 9, "title": "Origination Clause & revenue bills",
+     "objective": "Study the rule that revenue bills must originate in the House and its rationale.",
+     "activity": "Read the Origination Clause and find an example where origination mattered in practice.",
+     "reflection": "Why give the House control of revenue origination?"},
+
+    {"day":10, "title": "Enumerated powers (overview)",
+     "objective": "Survey the explicit powers granted to Congress (tax, spend, interstate commerce, war, etc.).",
+     "activity": "List the major enumerated powers from Article I and pick 3 to research briefly.",
+     "reflection": "Which enumerated power seems most consequential today and why?"},
+
     {"day":11, "title": "Commerce Clause deep dive",
-     "objective": "Study the commerce power and its historical reach.",
-     "activity": "Read key cases/summaries on Commerce Clause.",
-     "reflection": "How has commerce power expanded/contracted over time?"},
+     "objective": "Study the commerce power's text, history, and how courts have interpreted it.",
+     "activity": "Read summaries of key cases (e.g., Gibbons v. Ogden, Wickard v. Filburn, U.S. v. Lopez).",
+     "reflection": "How has the Commerce Clause expanded or limited federal power historically?"},
+
     {"day":12, "title": "Taxing & spending powers",
-     "objective": "Understand Congress's power to tax and spend for general welfare.",
-     "activity": "Compare the text with notable fiscal policy examples.",
-     "reflection": "Where does 'general welfare' limit or enable Congress?"},
-    {"day":13, "title": "Borrowing, bankruptcy, and coinage",
-     "objective": "Review financial powers: borrow, coin money, establish bankruptcy laws.",
-     "activity": "Note modern agencies/roles tied to these powers.",
-     "reflection": "How do these powers shape national policy?"},
-    {"day":14, "title": "Postal service, patents, copyrights",
-     "objective": "See the non-legislative but significant powers to promote science and arts.",
-     "activity": "Look at how patents/copyrights respond to innovation.",
-     "reflection": "How does IP policy connect to congressional powers?"},
-    {"day":15, "title": "War powers & militia",
-     "objective": "Study Congress's role re: declarations of war and militia.",
-     "activity": "Compare constitutional language with modern war powers practice.",
-     "reflection": "What tensions exist between Congress and the President?"},
-    {"day":16, "title": "Necessary and Proper Clause",
-     "objective": "Understand the elastic clause and its interpretation.",
-     "activity": "Read the clause and a landmark case (e.g., McCulloch v. Maryland summary).",
-     "reflection": "Why is this clause so central to federal power?"},
-    {"day":17, "title": "Limits on states; privileges & immunities",
-     "objective": "Note restrictions Article I places on states.",
-     "activity": "Read clauses restricting states (e.g., coining money, treaties).",
-     "reflection": "How do the restrictions preserve federal unity?"},
+     "objective": "Understand Congress's power to tax and spend 'for the general welfare.'",
+     "activity": "Read the taxing/spending clauses and a modern analysis of the 'general welfare' interpretation.",
+     "reflection": "How can vague wording like 'general welfare' affect policy-making?"},
+
+    {"day":13, "title": "Borrowing, coinage & bankruptcy",
+     "objective": "Review financial powers: borrow money, coin money, regulate bankruptcies.",
+     "activity": "Find how these powers map onto modern institutions (Treasury, Federal Reserve, bankruptcy courts).",
+     "reflection": "Why centralize these powers in Congress?"},
+
+    {"day":14, "title": "Postal service, patents, and copyrights",
+     "objective": "Learn Article I powers related to infrastructure and intellectual property.",
+     "activity": "Read clauses on postal service and intellectual property; review the purpose of promoting 'progress'.",
+     "reflection": "How do patent/copyright powers encourage innovation?"},
+
+    {"day":15, "title": "Declare war & militia powers",
+     "objective": "Examine the formal power to declare war and Congress’s militia-related authorities.",
+     "activity": "Compare constitutional text with modern practice (Presidential war powers vs Congress).",
+     "reflection": "Where are tensions between Congress and the President over military action?"},
+
+    {"day":16, "title": "Necessary and Proper Clause (elastic clause)",
+     "objective": "Understand how this clause allows Congress to enact laws to execute enumerated powers.",
+     "activity": "Read the clause and a digestible summary of McCulloch v. Maryland and later cases.",
+     "reflection": "What is the balance between implied powers and limits?"},
+
+    {"day":17, "title": "Limits on states & privileges",
+     "objective": "Study Article I restrictions on states (e.g., coining money, treaties) and related clauses.",
+     "activity": "List the state prohibitions and find historical reasons for them.",
+     "reflection": "How do those limits promote a coherent national policy?"},
+
     {"day":18, "title": "Titles of nobility & emoluments",
-     "objective": "Learn about restrictions like titles of nobility and acceptances from foreign states.",
-     "activity": "Read relevant clauses and recent debates (summary-level).",
-     "reflection": "Why were these clauses included by the Framers?"},
-    {"day":19, "title": "Rules, journals, and congressional record",
-     "objective": "Understand internal House/Senate procedural rules and record keeping.",
-     "activity": "Look at how journals and the Congressional Record are used.",
-     "reflection": "How do transparency and procedure interact?"},
+     "objective": "Learn about prohibitions on titles of nobility and accepting foreign emoluments.",
+     "activity": "Read the relevant clauses and a short article on the emoluments clause’s modern relevance.",
+     "reflection": "Why did the Framers include these provisions?"},
+
+    {"day":19, "title": "Rules, journals & Congressional Record",
+     "objective": "Understand internal record-keeping: journal requirements and the Congressional Record's role.",
+     "activity": "View how the Congressional Record documents proceedings and why transparency matters.",
+     "reflection": "How does a public record shape accountability?"},
+
     {"day":20, "title": "Expulsion, discipline & ethics",
-     "objective": "Study member discipline: expulsion and other checks.",
-     "activity": "Review historical expulsions or ethics cases (summaries).",
+     "objective": "Study how each chamber disciplines members: censure, expulsion, and ethics committees.",
+     "activity": "Review a historical expulsion case and an ethics report summary.",
      "reflection": "What standards should apply to congressional discipline?"},
+
     {"day":21, "title": "Elections & vacancies",
-     "objective": "Learn constitutional rules for filling vacancies and timing of elections.",
-     "activity": "Read the clauses and examples of special elections or appointments.",
-     "reflection": "How do vacancy rules affect representation?"},
+     "objective": "Learn constitutional rules for timing of elections and filling vacancies.",
+     "activity": "Read the relevant clauses and look up examples of special elections or appointments.",
+     "reflection": "How do vacancy rules affect representation and governance?"},
+
     {"day":22, "title": "Privileges & compensations",
-     "objective": "Understand compensation, immunities, and privilege of members.",
-     "activity": "Read clauses about speech or debate and compensation.",
-     "reflection": "Why protect speech and debate in Congress?"},
+     "objective": "Understand member compensation, speech and debate privileges, and immunity protections.",
+     "activity": "Read the Speech or Debate Clause and examples of how it's used to shield legislative acts.",
+     "reflection": "Why are speech protections important for legislators?"},
+
     {"day":23, "title": "Impeachment in practice",
-     "objective": "Study historical impeachments and constitutional text for process.",
-     "activity": "Compare the constitutional framework with a real impeachment case summary.",
-     "reflection": "How does impeachment function as a political and constitutional tool?"},
-    {"day":24, "title": "Congressional oversight",
-     "objective": "Understand oversight and investigatory powers of Congress.",
-     "activity": "Read about investigative committees and oversight examples.",
-     "reflection": "When is oversight effective vs. politically motivated?"},
+     "objective": "Study historical impeachments, constitutional text, and the political dynamics behind them.",
+     "activity": "Compare constitutional procedure to summaries of past impeachment cases.",
+     "reflection": "Is impeachment primarily a legal or political instrument? Explain."},
+
+    {"day":24, "title": "Congressional oversight & investigations",
+     "objective": "Understand oversight powers, investigative authority, and subpoena power.",
+     "activity": "Read a primer on congressional oversight and a notable oversight investigation summary.",
+     "reflection": "When is oversight protective of the public interest vs politically motivated?"},
+
     {"day":25, "title": "Checks and balances with other branches",
-     "objective": "Map Article I's checks on the executive and judiciary.",
-     "activity": "List powers (confirmation, impeachment, appropriations) and examples.",
-     "reflection": "Which check is most important today?"},
+     "objective": "Map the ways Article I checks the executive and judiciary (confirmation, impeachment, appropriations).",
+     "activity": "List checks and provide concrete examples of each in modern practice.",
+     "reflection": "Which check do you think is most effective today and why?"},
+
     {"day":26, "title": "Evolving jurisprudence & landmark cases",
-     "objective": "Survey Supreme Court cases interpreting Article I powers.",
-     "activity": "Read summaries of 3 key cases affecting congressional power.",
-     "reflection": "How has court interpretation shifted federal power?"},
+     "objective": "Survey Supreme Court cases that shaped Article I powers (e.g., McCulloch, Gibbons, Wickard, Lopez).",
+     "activity": "Read short case summaries for 3 landmark cases and how they changed federal authority.",
+     "reflection": "How have courts expanded or limited congressional powers?"},
+
     {"day":27, "title": "Modern issues & debates",
-     "objective": "Relate Article I to current debates (commerce, emergency powers, surveillance).",
-     "activity": "Pick a current policy and trace constitutional authority relied upon.",
-     "reflection": "Does the Constitution clearly support the modern use of this power?"},
+     "objective": "Connect Article I to contemporary debates: commerce regulation, emergency powers, surveillance, and federal spending.",
+     "activity": "Pick a current policy area and trace the constitutional authority Congress relies on.",
+     "reflection": "Does the Constitution clearly authorize Congress to act in this policy area? Why or why not?"},
+
     {"day":28, "title": "Synthesis: How Article I shapes policy",
-     "objective": "Integrate what you've learned about structure, powers, and checks.",
-     "activity": "Write a one-page summary connecting Article I to real policy outcomes.",
-     "reflection": "What surprised you most after 4 weeks?"},
-    {"day":29, "title": "Teach-back & discussion",
-     "objective": "Consolidate knowledge by teaching or discussing a topic.",
-     "activity": "Present or discuss a chosen Article I topic with a friend or group.",
-     "reflection": "What gaps in your understanding were exposed?"},
-    {"day":30, "title": "Final assessment & next steps",
-     "objective": "Review progress, plan further study and resources.",
-     "activity": "Take a self-quiz, export checklist, set goals for deeper study.",
-     "reflection": "What are your next 3 learning goals on this topic?"},
+     "objective": "Integrate the month’s learning: structure, powers, limits, and real-world implications.",
+     "activity": "Write a one-page synthesis connecting Article I to a chosen policy example (economy, civil liberties, or national defense).",
+     "reflection": "What is the most important takeaway about Article I’s role in American government?"},
+
+    {"day":29, "title": "Teach-back & peer discussion",
+     "objective": "Consolidate knowledge through teaching and discussion.",
+     "activity": "Present a 10-minute teach-back to a peer or record a 5-minute video explaining a topic you learned.",
+     "reflection": "What questions did your audience ask and what gaps did that reveal?"},
+
+    {"day":30, "title": "Final assessment, next steps & resources",
+     "objective": "Review progress, assess learning outcomes, and plan further study.",
+     "activity": "Take a self-quiz, export your notes, and create a 90-day follow-up reading plan or resource list.",
+     "reflection": "Set three concrete next learning goals and list resources you'll use to reach them."},
 ]
 
-# --- Helpers ----------------------------------------------------------------
-def get_plan_df(state):
+# -----------------------
+# SESSION KEYS INITIALIZATION (safe pattern)
+# -----------------------
+# We'll store each day's progress and notes directly in st.session_state using per-day keys.
+for d in range(1, 31):
+    prog_key = f"progress_day_{d}"
+    notes_key = f"notes_day_{d}"
+    if prog_key not in st.session_state:
+        st.session_state[prog_key] = False
+    if notes_key not in st.session_state:
+        st.session_state[notes_key] = ""
+
+# Global UI keys
+if "start_date" not in st.session_state:
+    st.session_state.start_date = date.today()
+
+# -----------------------
+# HELPERS
+# -----------------------
+def build_progress_dataframe():
     rows = []
     for item in PLAN:
-        d = item.copy()
-        completed = state.get(f"day_{item['day']}_done", False)
-        d["completed"] = completed
-        rows.append(d)
+        d = item["day"]
+        rows.append({
+            "Day": d,
+            "Title": item["title"],
+            "Completed": st.session_state[f"progress_day_{d}"],
+            "Notes": st.session_state[f"notes_day_{d}"]
+        })
     return pd.DataFrame(rows)
 
-# --- UI ---------------------------------------------------------------------
-st.title("30-Day Article I — Checklist Learning Plan")
-st.markdown("A focused, day-by-day plan to understand Article I (the legislative article) of the U.S. Constitution.")
+def render_week_header(week_num):
+    st.markdown(
+        f"<h3 style='margin-top:28px'>Week {week_num}</h3><hr/>",
+        unsafe_allow_html=True
+    )
 
-# Sidebar controls
-st.sidebar.header("Controls & Progress")
-start_date = st.sidebar.date_input("Start date for plan", value=date.today() - timedelta(days=0))
-show_only_incomplete = st.sidebar.checkbox("Show only incomplete days", value=False)
-if "reset_all" not in st.session_state:
-    st.session_state.reset_all = False
+# -----------------------
+# SIDEBAR CONTROLS & STATS
+# -----------------------
+st.sidebar.title("Controls & Export")
+start_date = st.sidebar.date_input("Plan start date", value=st.session_state.start_date)
+st.session_state.start_date = start_date
 
-# Initialize session_state for each day if not present
-for item in PLAN:
-    key = f"day_{item['day']}_done"
-    if key not in st.session_state:
-        st.session_state[key] = False
+progress_df = build_progress_dataframe()
+completed_count = int(progress_df["Completed"].sum())
+pct = int((completed_count / len(PLAN)) * 100)
 
-# Progress summary
-df = get_plan_df(st.session_state)
-total = len(df)
-completed_count = int(df["completed"].sum())
-pct = int((completed_count / total) * 100)
-st.sidebar.subheader("Progress")
+st.sidebar.metric("Progress", f"{completed_count}/{len(PLAN)}")
 st.sidebar.progress(pct / 100)
-st.sidebar.write(f"Completed: **{completed_count}** / {total} ({pct}%)")
 
-# Quick actions
-col_a, col_b = st.sidebar.columns(2)
-if col_a.button("Mark all complete"):
-    for item in PLAN:
-        st.session_state[f"day_{item['day']}_done"] = True
-    st.experimental_rerun()
-if col_b.button("Reset all"):
-    for item in PLAN:
-        st.session_state[f"day_{item['day']}_done"] = False
-    st.experimental_rerun()
+if st.sidebar.button("Mark all complete"):
+    for d in range(1, 31):
+        st.session_state[f"progress_day_{d}"] = True
 
-# Today's highlighted task
+if st.sidebar.button("Reset all progress"):
+    for d in range(1, 31):
+        st.session_state[f"progress_day_{d}"] = False
+        st.session_state[f"notes_day_{d}"] = ""
+
+csv_bytes = build_progress_dataframe().to_csv(index=False).encode("utf-8")
+st.sidebar.download_button("Download progress CSV", csv_bytes, "article1_progress.csv", "text/csv")
+
+if st.sidebar.button("Show printable full plan"):
+    # will set a flag to show below
+    st.session_state["show_printable"] = True
+else:
+    if "show_printable" not in st.session_state:
+        st.session_state["show_printable"] = False
+
+# -----------------------
+# PAGE HEADER: Today's Task
+# -----------------------
+st.title("📜 30-Day Article I — Checklist Learning Plan")
+st.write("Daily tasks focused on reading, analysis, and reflection for studying Article I of the U.S. Constitution.")
+
 days_since_start = (date.today() - start_date).days
 if days_since_start < 0:
     days_since_start = 0
-today_index = min(days_since_start, len(PLAN)-1)
+if days_since_start > 29:
+    days_since_start = 29
+today_task = PLAN[days_since_start]
+
+st.markdown("### Today's Suggested Task")
+st.info(
+    f"**Day {today_task['day']}: {today_task['title']}**\n\n"
+    f"**Objective:** {today_task['objective']}\n\n"
+    f"**Activity:** {today_task['activity']}\n\n"
+    f"**Reflection:** {today_task['reflection']}"
+)
+
+# -----------------------
+# MAIN CHECKLIST (with safe widget keys)
+# -----------------------
 st.markdown("---")
-st.subheader(f"Today's suggested task — Day {PLAN[today_index]['day']}: {PLAN[today_index]['title']}")
-st.write("**Objective:**", PLAN[today_index]['objective'])
-st.write("**Activity:**", PLAN[today_index]['activity'])
-st.write("**Reflection prompt:**", PLAN[today_index]['reflection'])
+st.header("Daily Checklist (expand each day for details)")
+
+# show weeks (1-4 and then days 29-30 if they exist)
+week_ranges = [
+    (1, range(1, 8)),
+    (2, range(8, 15)),
+    (3, range(15, 22)),
+    (4, range(22, 29)),
+    (5, range(29, 31))
+]
+
+for week_num, days in week_ranges:
+    render_week_header(week_num)
+    for d in days:
+        item = PLAN[d - 1]
+        prog_key = f"progress_day_{d}"
+        notes_key = f"notes_day_{d}"
+
+        with st.expander(f"Day {d}: {item['title']}", expanded=(d == days_since_start + 1)):
+            st.write(f"**Objective:** {item['objective']}")
+            st.write(f"**Activity:** {item['activity']}")
+            st.write(f"**Reflection prompt:** {item['reflection']}")
+            # Checkbox uses per-day key directly. No later manual assignment to this key in the same run.
+            st.checkbox("Mark Complete", key=prog_key)
+            # Notes textarea uses its own key
+            st.text_area("Notes / Reflection (saved automatically)", key=notes_key, height=140)
+
+# -----------------------
+# Weekly Summaries
+# -----------------------
 st.markdown("---")
+st.header("Weekly Summary & Quick Stats")
+for week_num, days in week_ranges:
+    with st.expander(f"Week {week_num} summary"):
+        sub_df = progress_df[progress_df["Day"].isin(list(days))]
+        if sub_df.empty:
+            st.write("No days in this week.")
+        else:
+            st.dataframe(sub_df, use_container_width=True)
 
-# Main checklist display
-st.header("30-Day Checklist")
-cols = st.columns((1, 3, 3, 2, 1))
-cols[0].markdown("**Day**")
-cols[1].markdown("**Title**")
-cols[2].markdown("**Activity / Objective**")
-cols[3].markdown("**Reflection**")
-cols[4].markdown("**Done**")
-
-for item in PLAN:
-    if show_only_incomplete and st.session_state.get(f"day_{item['day']}_done", False):
-        continue
-    c1, c2, c3, c4, c5 = st.columns((1, 3, 3, 2, 1))
-    c1.write(item["day"])
-    c2.write(f"**{item['title']}**")
-    c3.write(f"*{item['objective']}*\n\n{item['activity']}")
-    c4.write(item['reflection'])
-    key = f"day_{item['day']}_done"
-    checked = c5.checkbox("✅", key=key, value=st.session_state.get(key, False))
-    st.session_state[key] = checked
-
+# -----------------------
+# Achievements & Certificate
+# -----------------------
 st.markdown("---")
+st.header("Achievements")
+if pct >= 25:
+    st.success("⭐ Quarter complete (25%+). Keep it up!")
+if pct >= 50:
+    st.success("🌟 Halfway there (50%+). Great momentum!")
+if pct >= 75:
+    st.success("🔥 Almost done (75%+). You're close!")
+if pct == 100:
+    st.balloons()
+    st.success("🏆 Completed all 30 days — Excellent work!")
 
-# Export / printable view
-st.header("Export & Printable Checklist")
-export_df = get_plan_df(st.session_state).drop(columns=["objective", "activity", "reflection"], errors="ignore")
-export_df = export_df.rename(columns={"title": "Title", "completed": "Completed", "day": "Day"})
-export_csv = export_df.to_csv(index=False).encode("utf-8")
-st.download_button("Download progress CSV", export_csv, file_name="article1_30day_progress.csv", mime="text/csv")
+if pct == 100:
+    st.markdown("### Certificate of Completion (Preview)")
+    st.markdown(
+        f"""
+        <div style='border:3px solid #333; padding:24px; border-radius:8px; text-align:center;'>
+        <h1>Certificate of Completion</h1>
+        <p><strong>30-Day Article I Study Program</strong></p>
+        <p>This certifies that the participant has completed the 30-day study plan for Article I of the U.S. Constitution.</p>
+        <p>Date completed: {date.today().strftime('%B %d, %Y')}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-# Printable full plan
-if st.button("Show printable full plan"):
-    printable = pd.DataFrame(PLAN)
-    st.dataframe(printable.style.hide_index())
-
+# -----------------------
+# Export, Printable Views, and Quick Actions
+# -----------------------
 st.markdown("---")
-st.info("Tip: Use the Start date to align the plan with your schedule. Click 'Mark all complete' to mark everything done if you are reviewing quickly.")
+st.header("Export & Printable Views")
 
-st.caption("Created for focused study: day-by-day tasks, reflection prompts, and exportable progress. Customize the PLAN list in the code to adapt topics or deepen activities.")
+if st.button("Download full plan as CSV"):
+    csv = pd.DataFrame(PLAN).to_csv(index=False).encode("utf-8")
+    st.download_button("Download Plan CSV", csv, "article1_plan.csv", "text/csv")
+
+# Printable full plan table
+if st.session_state.get("show_printable", False):
+    st.markdown("### Printable — Full 30-Day Plan")
+    printable_df = pd.DataFrame(PLAN)
+    st.dataframe(printable_df, use_container_width=True)
+
+# Export notes as CSV
+if st.button("Download notes & progress"):
+    df = build_progress_dataframe()
+    csv = df.to_csv(index=False).encode("utf-8")
+    st.download_button("Download Notes+Progress", csv, "article1_progress_notes.csv", "text/csv")
+
+# Quick progress chart (simple)
+st.markdown("---")
+st.header("Progress Visualization")
+chart_df = build_progress_dataframe().groupby("Completed").size().reset_index(name="count")
+# Ensure both False and True rows exist for nicer charting
+if True not in chart_df["Completed"].values:
+    chart_df = pd.concat([chart_df, pd.DataFrame([{"Completed": True, "count": 0}])], ignore_index=True)
+if False not in chart_df["Completed"].values:
+    chart_df = pd.concat([chart_df, pd.DataFrame([{"Completed": False, "count": 0}])], ignore_index=True)
+chart_df["label"] = chart_df["Completed"].map({False: "Incomplete", True: "Complete"})
+st.bar_chart(chart_df.set_index("label")["count"])
+
+# -----------------------
+# Footer & Next Steps
+# -----------------------
+st.markdown("---")
+st.write("### Next steps / ideas")
+st.write(
+    "- Add short quizzes after each week to test retention.\n"
+    "- Integrate a cloud backend (Google Sheets, Firebase) for persistence across devices.\n"
+    "- Add optional links to primary sources (e.g., Congress.gov, Oyez case summaries) for each day.\n"
+)
+
+st.caption("This app stores progress in your browser session state. Use the download buttons to export your notes and progress for long-term storage.")
